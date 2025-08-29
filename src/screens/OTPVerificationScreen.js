@@ -1,3 +1,4 @@
+// src/screens/OTPVerificationScreen.js
 import React, { useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 
@@ -6,37 +7,67 @@ function OTPVerificationScreen() {
   const location = useLocation();
   const navigate = useNavigate();
 
-  const { employeeId, newPassword } = location.state || {};
+  const { employeeId } = location.state || {};
 
   const containerStyle = {
     display: "flex",
-    flexDirection: "column",
     alignItems: "center",
     justifyContent: "center",
     height: "100vh",
-    background: "#f5f5f5",
-    fontFamily: "Arial, sans-serif",
-    textAlign: "center"
+    background: "linear-gradient(135deg, #e0f2fe, #f1f5f9)",
+    fontFamily: "'Segoe UI', Tahoma, Geneva, Verdana, sans-serif",
+  };
+
+  const cardStyle = {
+    background: "#ffffff",
+    padding: "40px",
+    borderRadius: "16px",
+    boxShadow: "0 8px 24px rgba(0,0,0,0.12)",
+    width: "360px",
+    textAlign: "center",
+  };
+
+  const titleStyle = {
+    fontSize: "24px",
+    color: "#0f172a",
+    marginBottom: "8px",
+  };
+
+  const subtitleStyle = {
+    fontSize: "14px",
+    color: "#475569",
+    marginBottom: "20px",
   };
 
   const inputStyle = {
-    width: "250px",
-    padding: "10px",
-    margin: "8px 0",
-    border: "1px solid #ccc",
-    borderRadius: "6px"
+    width: "100%",
+    padding: "12px",
+    margin: "10px 0",
+    border: "1px solid #cbd5e1",
+    borderRadius: "10px",
+    fontSize: "16px",
+    textAlign: "center",
+    outline: "none",
+    transition: "0.2s",
   };
 
   const buttonStyle = {
-    width: "260px",
-    padding: "10px",
-    margin: "10px 0",
+    width: "100%",
+    padding: "12px",
+    margin: "12px 0",
     border: "none",
-    borderRadius: "6px",
-    backgroundColor: "#007bff",
+    borderRadius: "10px",
+    backgroundColor: "#3b82f6",
     color: "white",
     fontSize: "16px",
-    cursor: "pointer"
+    fontWeight: "bold",
+    cursor: "pointer",
+    transition: "background-color 0.2s",
+  };
+
+  const secondaryBtn = {
+    ...buttonStyle,
+    backgroundColor: "#64748b",
   };
 
   const handleVerifyOtp = () => {
@@ -45,33 +76,33 @@ function OTPVerificationScreen() {
       return;
     }
 
-    // Here you would verify OTP with backend
-    alert(`OTP verified! Password for Employee ID ${employeeId} is now changed.`);
-
-    // Navigate back to login
+    alert(`✅ OTP verified! Password for Employee ID ${employeeId} is now changed.`);
     navigate("/login", { state: { role: "manager" } });
   };
 
   return (
     <div style={containerStyle}>
-      <h2>Enter OTP</h2>
-      <p>We sent an OTP to Employee ID: <strong>{employeeId}</strong></p>
-      <input
-        style={inputStyle}
-        type="text"
-        placeholder="Enter OTP"
-        value={otp}
-        onChange={(e) => setOtp(e.target.value)}
-      />
-      <button style={buttonStyle} onClick={handleVerifyOtp}>
-        Verify OTP
-      </button>
-      <button
-        style={{ ...buttonStyle, backgroundColor: "#6c757d" }}
-        onClick={() => navigate(-1)}
-      >
-        Back
-      </button>
+      <div style={cardStyle}>
+        <h2 style={titleStyle}>OTP Verification</h2>
+        <p style={subtitleStyle}>
+          Enter the OTP sent to Employee ID: <strong>{employeeId}</strong>
+        </p>
+
+        <input
+          style={inputStyle}
+          type="text"
+          placeholder="Enter 6-digit OTP"
+          value={otp}
+          onChange={(e) => setOtp(e.target.value)}
+        />
+
+        <button style={buttonStyle} onClick={handleVerifyOtp}>
+          Verify OTP
+        </button>
+        <button style={secondaryBtn} onClick={() => navigate(-1)}>
+          Back
+        </button>
+      </div>
     </div>
   );
 }

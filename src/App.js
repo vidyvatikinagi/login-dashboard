@@ -13,7 +13,9 @@ import ManagerDashboardScreen from "./screens/ManagerDashboardScreen";
 import EmployeeDashboardScreen from "./screens/EmployeeDashboardScreen";
 import EmployeeSetUpScreen from "./screens/EmployeeSetUpScreen";
 import EmployeeFairsDoneScreen from "./screens/EmployeeFairsDoneScreen";
-import EmployeeRejectedFairScreen from "./screens/EmployeeRejectedFairScreen";
+import EmployeeFairsInProgressScreen from "./screens/EmployeeFairsInProgressScreen";
+import ManagerFairsInProgressScreen from "./screens/ManagerFairsInProgressScreen";
+import EmployeeInfoScreen from "./screens/EmployeeInfoScreen"; // ✅ Employee Info page
 
 function App() {
   // Global employee list
@@ -44,11 +46,11 @@ function App() {
           path="/employee-setup"
           element={<EmployeeSetUpScreen addEmployee={addEmployee} />}
         />
-        
+        <Route path="/manager-fairs-in-progress" element={<ManagerFairsInProgressScreen />} />
+        <Route path="employee-info" element={<EmployeeInfoScreen />} />
 <Route path="/employee-fairs-done" element={<EmployeeFairsDoneScreen />} />
-
-<Route path="/employee-rejected-fair" element={<EmployeeRejectedFairScreen />} />
-      </Routes>
+<Route path="/employee-fairs-in-progress" element={<EmployeeFairsInProgressScreen />} />
+</Routes>
     </Router>
   );
 }
