@@ -33,6 +33,10 @@ function App() {
         <Route path="/" element={<HomeScreen />} />
         <Route path="/role" element={<RoleSelectScreen />} />
         <Route path="/login" element={<LoginScreen />} />
+
+        {/* ✅ Special Manager Login */}
+        <Route path="/login/manager" element={<LoginScreen role="manager" />} />
+        <Route path="/login/employee" element={<LoginScreen role="employee" />} />
         <Route path="/forgot-password" element={<ForgotPasswordScreen />} />
         <Route path="/forgot-password/otp" element={<OTPVerificationScreen />} />
         <Route path="/register" element={<RegisterScreen />} />
@@ -46,11 +50,17 @@ function App() {
           path="/employee-setup"
           element={<EmployeeSetUpScreen addEmployee={addEmployee} />}
         />
-        <Route path="/manager-fairs-in-progress" element={<ManagerFairsInProgressScreen />} />
-        <Route path="employee-info" element={<EmployeeInfoScreen />} />
-<Route path="/employee-fairs-done" element={<EmployeeFairsDoneScreen />} />
-<Route path="/employee-fairs-in-progress" element={<EmployeeFairsInProgressScreen />} />
-</Routes>
+        <Route
+          path="/manager-fairs-in-progress"
+          element={<ManagerFairsInProgressScreen />}
+        />
+        <Route path="/employee-info" element={<EmployeeInfoScreen />} />
+        <Route path="/employee-fairs-done" element={<EmployeeFairsDoneScreen />} />
+        <Route
+          path="/employee-fairs-in-progress"
+          element={<EmployeeFairsInProgressScreen />}
+        />
+      </Routes>
     </Router>
   );
 }

@@ -2,13 +2,14 @@ import React, { useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import logo from "../assets/Innovascape-logo.png"; // ✅ update path to your logo
 
-function LoginScreen() {
+function LoginScreen({ role: propRole }) {
   const [id, setId] = useState("");
   const [password, setPassword] = useState("");
   const location = useLocation();
   const navigate = useNavigate();
 
-  const role = location.state?.role || "guest";
+  // ✅ Priority: propRole > location.state > default to "manager"
+  const role = propRole || location.state?.role || "manager";
 
   const containerStyle = {
     display: "flex",
@@ -22,7 +23,7 @@ function LoginScreen() {
   };
 
   const headingStyle = {
-    color: "#0d47a1", // ✅ deep blue, contrasts well with light background
+    color: "#0d47a1",
     marginBottom: "20px",
   };
 
@@ -47,7 +48,7 @@ function LoginScreen() {
     margin: "15px 0",
     border: "none",
     borderRadius: "6px",
-    backgroundColor: "white", // ✅ button stands out
+    backgroundColor: "white",
     color: "#007bff",
     fontSize: "16px",
     fontWeight: "bold",
@@ -56,7 +57,7 @@ function LoginScreen() {
   };
 
   const linkStyle = {
-    color: "#1565c0", // ✅ darker medium blue, looks clickable
+    color: "#1565c0",
     textDecoration: "underline",
     cursor: "pointer",
     marginTop: "5px",
@@ -91,13 +92,12 @@ function LoginScreen() {
 
   return (
     <div style={containerStyle}>
-      {/* ✅ Logo at top */}
       <img src={logo} alt="Company Logo" style={logoStyle} />
 
+      {/* ✅ Shows correct role */}
       <h2 style={headingStyle}>
-  Login as {role.charAt(0).toUpperCase() + role.slice(1)}
-</h2>
-
+        Login as {role.charAt(0).toUpperCase() + role.slice(1)}
+      </h2>
 
       <input
         style={inputStyle}
@@ -116,24 +116,18 @@ function LoginScreen() {
       <button
         style={buttonStyle}
         onClick={handleLogin}
-        onMouseOver={(e) => {
-          e.target.style.backgroundColor = "#e6e6e6";
-        }}
-        onMouseOut={(e) => {
-          e.target.style.backgroundColor = "white";
-        }}
+        onMouseOver={(e) => (e.target.style.backgroundColor = "#e6e6e6")}
+        onMouseOut={(e) => (e.target.style.backgroundColor = "white")}
       >
         Login
       </button>
 
-      {/* Forgot Password Link */}
       <p>
         <span style={linkStyle} onClick={handleForgotPassword}>
           Forgot Password?
         </span>
       </p>
 
-      {/* Register Link for manager */}
       {role === "manager" && (
         <p>
           Don’t have an account?{" "}

@@ -2,9 +2,8 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 
-
 function EmployeeDashboardScreen() {
-    const navigate = useNavigate(); 
+  const navigate = useNavigate();
   const [sidebarOpen, setSidebarOpen] = useState(true);
 
   return (
@@ -24,8 +23,26 @@ function EmployeeDashboardScreen() {
             Employee Menu
           </h2>
           <div style={{ display: "flex", flexDirection: "column", gap: "15px" }}>
-            <button style={menuBtnStyle} onClick={() => navigate("/employee-fairs-in-progress")}>FAIRs in Progress</button>
-            <button style={menuBtnStyle} onClick={() => navigate("/employee-fairs-done")}>FAIRs Done</button>
+            <button
+              style={menuBtnStyle}
+              onClick={() => navigate("/employee-fairs-in-progress")}
+            >
+              FAIRs in Progress
+            </button>
+            <button
+              style={menuBtnStyle}
+              onClick={() => navigate("/employee-fairs-done")}
+            >
+              FAIRs Done
+            </button>
+
+            {/* ✅ Logout button */}
+            <button
+              style={{ ...menuBtnStyle, color: "red", marginTop: "20px" }}
+              onClick={() => navigate("/login/employee")}
+            >
+              Logout
+            </button>
           </div>
         </div>
       )}
